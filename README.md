@@ -1,91 +1,301 @@
-# BOOKLOOP — Community-Powered Book Exchange & Marketplace
+# 📚 BOOKLOOP — Community-Powered Book Exchange & Marketplace
 
-> *“One book. Many readers. Endless stories.”*
+> *"One book. Many readers. Endless stories."*
 
- ⁠🚀 Live Demo — Try BOOKLOOP https://bookloop-ndkp.onrender.com/
+<p align="center">
+  <a href="https://bookloop-ndkp.onrender.com/">
+    <strong>🚀 LIVE DEMO — EXPLORE BOOKLOOP</strong>
+  </a>
+</p>
 
-BOOKLOOP is a full-stack web application where readers exchange pre-loved books (paying only for shipping) or purchase second-hand copies directly from fellow community members.
-
----
-
-## Core Features
-
-- **Landing Page & Live Community Metrics**: Editorial homepage featuring recently added books, popular reads, genre directory, how-it-works guide, completed swaps, reader testimonials, and live statistics.
-- **Book Discovery & Multi-Owner Comparison**: Search by title, author, ISBN, genre, or keywords; filter by location, condition (`Like New`, `Very Good`, `Good`, `Acceptable`), exchange availability, purchase availability, and max price. View and compare multiple copies of the same book owned by different readers side-by-side.
-- **Two Transaction Workflows**:
-  - **Option A — Book Exchange**: Propose a swap by offering a book from your own bookshelf. Both readers confirm before the swap becomes active, track shipping, and mark completion.
-  - **Option B — Second-Hand Purchase**: Transparent price + shipping breakdown before checkout, tokenized payment confirmation (raw card numbers are never stored), and order lifecycle tracking (`Pending`, `Accepted`, `Payment Pending`, `Paid`, `Shipped`, `Delivered`, `Completed`, `Cancelled`).
-- **Private Messaging & Notifications**: Authenticated reader-to-reader messaging tied to listings, exchange offers, and orders, plus wishlist match alerts.
-- **Personal Wishlist & Dashboard**: Save desired titles for automatic availability notifications, manage your bookshelf, monitor active/completed transactions, and edit your profile.
-- **Ratings, Trust & Admin Panel**: Post-transaction star ratings and reviews, listing/user reporting, and an administrator moderation desk with first-run passcode claim, user suspension, listing removal, and transaction oversight.
+<p align="center">
+  A community-powered platform bringing readers together through book exchanges, second-hand book sales and a shared love of reading.
+</p>
 
 ---
 
-## Tech Stack
+## 🌿 About the Project
 
-- **Frontend**: React 19, TypeScript, Tailwind CSS v4, Lucide Icons
-- **Backend**: Node.js, Express (`server.ts`)
-- **Database**:
-  - **Relational Schema Reference**: Full PostgreSQL schema in `db/schema.sql` covering all 13 tables (`users`, `genres`, `books`, `book_listings`, `wishlists`, `exchange_requests`, `purchase_orders`, `payments`, `shipping_details`, `messages`, `reviews`, `notifications`, `reports`).
-  - **Local Runtime Store**: Atomic JSON persistence (`data/bookloop-db.json`) so the application runs immediately out of the box without external database provisioning.
-- **Security**:
-  - `crypto.scryptSync` password hashing with per-user random salts and timing-safe comparison.
-  - HMAC-SHA256 signed `Authorization: Bearer` tokens stored strictly in client memory (never in `localStorage`).
-  - Strict MIME/size validation and `path.resolve` boundary checks on uploaded book/profile images.
+BOOKLOOP is a full-stack web application designed to bring book lovers together.
 
----
+It allows readers to discover books, exchange pre-loved copies with other readers, and purchase second-hand books directly from the community.
 
-## Local Installation & Running
+The idea behind BOOKLOOP is simple: books deserve to be read more than once, and a great story should never have to end with just one reader.
 
-1. **Install dependencies**
+### ❤️ Why I Built BOOKLOOP
 
-   ```bash
-   npm install
-   ```
+Reading has always been one of my favourite hobbies. I genuinely love books, and reading is part of my everyday routine. I make time to read for at least 15 minutes every day.
 
-2. **Configure environment variables**
+BOOKLOOP started as a personal project inspired by that love of reading. I wanted to build something that reflected the atmosphere of a book-loving community — somewhere readers could connect, discover new stories and give their pre-loved books another life.
 
-   Copy `.env.example` to `.env` if you wish to customize optional variables:
+I spent considerable time thinking about the idea, the functionality and the overall visual experience. I wanted the colours, layout and design to create a warm, welcoming atmosphere that would feel familiar to people who love reading.
 
-   - `STRIPE_SECRET_KEY` — Optional Stripe secret key for live purchase checkout (when omitted, BOOKLOOP runs a safe simulated checkout mode).
-   - `ADMIN_PASSCODE` — Optional administrator passcode for the Admin Panel. When omitted, the `/admin` view renders a one-time **Claim Administrator Access** form that securely hashes and stores your chosen passcode.
+This project means a lot to me because it brings together two things I enjoy: reading books and building technology.
 
-3. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   The app runs on `http://localhost:3000`.
-
-4. **Demo Reader Accounts (for instant testing)**
-
-   Use the one-click demo buttons inside **Sign In** or sign in with:
-   - Email: `maya@bookloop.community` / Password: `ReaderLoop2026!`
-   - Email: `hannah@bookloop.community` / Password: `ReaderLoop2026!`
+It may be a personal project rather than a production-scale commercial platform, but I am genuinely proud of what I have created, how much I have learned along the way and the fact that I turned an idea into a working full-stack application.
 
 ---
 
-## PostgreSQL Setup (Production)
+## ✨ Core Features
 
-To migrate persistence to a hosted PostgreSQL instance (e.g., AWS RDS, Supabase, or Cloud SQL):
+### 📖 Book Discovery & Exploration
+- Search for books by title, author, ISBN, genre or keywords.
+- Filter by location, book condition, exchange availability, purchase availability and maximum price.
+- Compare multiple copies of the same book listed by different readers.
+- Explore recently added books, popular reads and different genres.
 
-1. Provision a PostgreSQL 15+ database.
-2. Apply the relational schema:
+### 🔄 Book Exchange
+- Propose an exchange by offering a book from your own bookshelf.
+- Allow both readers to confirm an exchange.
+- Track exchange progress and shipping status.
+- Mark completed exchanges.
 
-   ```bash
-   psql "$DATABASE_URL" -f db/schema.sql
-   ```
+### 🛍️ Second-Hand Marketplace
+- List books for sale.
+- View transparent book-price and shipping breakdowns.
+- Use the application's simulated payment workflow.
+- Track order statuses from pending through completion or cancellation.
 
-3. Replace the file-backed repository functions in `server/store.ts` with `pg` Pool queries targeting the tables in `db/schema.sql`.
+### 💬 Community & Communication
+- Private messaging between authenticated readers.
+- Notifications related to exchanges, orders and wishlist matches.
+- Reader profiles and community interactions.
+
+### 📚 Personal Dashboard & Wishlist
+- Maintain a personal bookshelf.
+- Save books to a wishlist.
+- Manage active and completed transactions.
+- Update reader profile information.
+- Receive availability notifications for desired books.
+
+### ⭐ Reviews, Trust & Administration
+- Submit ratings and reviews after transactions.
+- Report listings and users.
+- Access an administration panel.
+- Moderate listings and users.
+- Monitor reports and transactions.
 
 ---
 
-## Build & Production Deployment
+## 🛠️ Technology Stack
+
+### Frontend
+- **React 19** — Component-based user interface.
+- **TypeScript** — Type-safe application development.
+- **Tailwind CSS v4** — Styling and responsive layouts.
+- **Lucide React** — Interface icons.
+- **Motion** — Animations and interactive transitions.
+- **Vite** — Development and frontend build tooling.
+
+### Backend
+- **Node.js** — JavaScript runtime.
+- **Express.js 4** — Backend framework and API routing.
+- **TypeScript** — Server-side application logic.
+- **REST APIs** — Communication between the frontend and backend.
+- **dotenv** — Environment configuration.
+
+### Data Management
+- **JSON File Persistence** — Local application data storage.
+- **PostgreSQL** — Relational database schema design.
+- **SQL** — Database structure and table definitions.
+
+### Security
+- Password hashing using Node.js `crypto.scryptSync`.
+- Random salts for password security.
+- HMAC-SHA256 signed authentication tokens.
+- Bearer-token authentication.
+- Input and image validation.
+- Protected backend routes.
+
+### Development Tools
+- Git
+- GitHub
+- npm
+- Vite
+- TypeScript Compiler
+
+---
+
+## 🏗️ Application Architecture
+
+BOOKLOOP follows a full-stack architecture with a React frontend communicating with an Express backend through REST API endpoints.
+
+```text
+              BOOKLOOP
+                  |
+          React + TypeScript
+                  |
+             REST APIs
+                  |
+          Node.js + Express
+                  |
+          Application Logic
+                  |
+          JSON File Storage
+                  |
+       Local Application Data
+```
+
+The project also includes a PostgreSQL relational schema reference in `db/schema.sql`, designed to support a future database migration.
+
+---
+
+## 🗄️ Database Design
+
+The project includes a PostgreSQL schema reference containing 13 relational tables:
+
+1. Users
+2. Genres
+3. Books
+4. Book Listings
+5. Wishlists
+6. Exchange Requests
+7. Purchase Orders
+8. Payments
+9. Shipping Details
+10. Messages
+11. Reviews
+12. Notifications
+13. Reports
+
+**Current implementation:** The running application uses atomic JSON file persistence through `server/store.ts`, with data stored locally in `data/bookloop-db.json`.
+
+PostgreSQL integration is a planned improvement rather than an active database connection.
+
+---
+
+## 🔐 Security Implementation
+
+Security is an important part of BOOKLOOP.
+
+The application includes:
+
+- Password hashing using `crypto.scryptSync`.
+- Random salts for password protection.
+- HMAC-SHA256 signed authentication tokens.
+- Bearer-token verification for authenticated requests.
+- Authentication tokens stored in client-side memory rather than `localStorage`.
+- Image MIME-type and size validation.
+- File-path boundary validation for uploaded images.
+
+---
+
+## 🚀 Live Demo
+
+Try the application:
+
+### [📚 Open BOOKLOOP](https://bookloop-ndkp.onrender.com/)
+
+**Note:** BOOKLOOP is hosted using Render's free web service. The service may sleep after inactivity, so the first visit can take a little longer to load. The current implementation uses local JSON storage, which is not guaranteed to persist across hosting restarts.
+
+---
+
+## 💻 Run BOOKLOOP Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/MansiC7/Bookloop.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd Bookloop
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file if you need to configure optional application settings.
+
+Refer to `.env.example` for the available configuration options.
+
+Never commit real secrets, passwords or API keys to GitHub.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## 🧪 Demo Reader Accounts
+
+For exploring the application, the project includes seeded demonstration accounts:
+
+| Email | Password |
+|---|---|
+| maya@bookloop.community | ReaderLoop2026! |
+| hannah@bookloop.community | ReaderLoop2026! |
+
+These are demonstration credentials, not real user accounts. Avoid using them for sensitive information.
+
+---
+
+## 📦 Build
+
+To generate the production frontend build:
 
 ```bash
 npm run build
-NODE_ENV=production npm start
 ```
 
-Deploy to Vercel, Render, Fly.io, or AWS ECS/App Runner with port `3000` exposed and persistent volume storage (or PostgreSQL + S3) configured.
+To run the application using the production start command:
+
+```bash
+npm start
+```
+
+---
+
+## 🔮 Future Improvements
+
+BOOKLOOP is an evolving project. Some improvements I would like to explore include:
+
+- Integrating a hosted PostgreSQL database.
+- Implementing persistent cloud image storage.
+- Integrating a production-ready payment provider.
+- Improving the shipping and order-management workflow.
+- Implementing email-based password recovery.
+- Expanding automated testing.
+- Improving deployment and production monitoring.
+- Adding more community features for readers.
+
+---
+
+## 👩‍💻 Author
+
+**Mansi Chavan**
+
+MSc Cloud Computing Graduate | Aspiring Cloud & Software Engineer
+
+- GitHub: [MansiC7](https://github.com/MansiC7)
+- Project Repository: [BOOKLOOP](https://github.com/MansiC7/Bookloop)
+- Live Application: [Try BOOKLOOP](https://bookloop-ndkp.onrender.com/)
+
+---
+
+<p align="center">
+  <strong>Made with ❤️ and a love for books.</strong>
+  <br>
+  <em>One book. Many readers. Endless stories.</em>
+</p>
